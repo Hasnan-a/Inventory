@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% include 'topnav.html' %}
+
+<div class="row my-4">
+    <div class="col-md-4"></div>
+
+    <div class="col-md-8">
+        <table class="table bg-white">
+            <thead class="bg-info text-white">
+                <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Order</th>
+                    <th scope="col">Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in order %}
+                <tr>
+                    <td>{{ order.product.name }}</td>
+                    <td>{{ order.product.category }}</td>
+                    <td>{{ order.order_quantity }}</td>
+                    <td>{{ order.staff.username }}</td>
+
+                    <td style="white-space: nowrap;">
+                        {{ order.date|date:"M d, Y h:i A" }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
